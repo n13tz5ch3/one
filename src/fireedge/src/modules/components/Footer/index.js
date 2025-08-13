@@ -13,7 +13,10 @@
  * See the License for the specific language governing permissions and       *
  * limitations under the License.                                            *
  * ------------------------------------------------------------------------- */
+
 import { BY, SERVER_CONFIG, SUPPORT_WEBSITE, T } from '@ConstantsModule'
+import { css } from '@emotion/css'
+import { BY, SERVER_CONFIG, SUPPORT_WEBSITE, T, T_NGC } from '@ConstantsModule'
 import { css } from '@emotion/css'
 import { SupportAPI, SystemAPI } from '@FeaturesModule'
 import { Translate } from '@modules/components/HOC'
@@ -71,7 +74,7 @@ const Footer = memo(() => {
       }}
     >
       <Typography variant="body2">
-        <Translate word={T.MadeWith} />
+        <Translate word={T_NGC.MadeWith} />
         <HeartIcon role="img" aria-label="heart-emoji" />
         <Link href={BY.url} className={classes.links}>
           {BY.text}

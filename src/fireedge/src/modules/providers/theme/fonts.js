@@ -15,6 +15,63 @@
  * ------------------------------------------------------------------------- */
 import { FONTS_URL } from '@ConstantsModule'
 
+export const DmSansFont = {
+  fontFamily: 'DmSans',
+  fontStyle: 'normal',
+  fontWeight: 400,
+  fontDisplay: 'swap',
+  src: `
+    local('DmSans'), local('DmSans Regular'), local('DmSans-Regular'),
+    url(${FONTS_URL}/DMSans/DMSans-Regular.woff2) format('woff2'),
+    url(${FONTS_URL}/DMSans/DMSans-Regular.ttf) format('truetype'),
+  `,
+}
+
+export const DmSansBoldFont = {
+  fontFamily: 'DmSans',
+  fontStyle: 'normal',
+  fontWeight: 700,
+  fontDisplay: 'swap',
+  src: `
+    local('DmSans Bold'), local('DmSans-Bold'),
+    url(${FONTS_URL}/DMSans/DMSans-Bold.woff2) format('woff2'),
+    url(${FONTS_URL}/DMSans/DMSans-Bold.ttf) format('truetype'),
+  `,
+}
+
+// Font aziendale Montserrat Regular
+export const MontserratFont = {
+  fontFamily: 'Montserrat',
+  fontStyle: 'normal',
+  fontWeight: 400,
+  fontDisplay: 'swap',
+  src: `
+    local('Montserrat'), local('Montserrat Regular'), local('Montserrat-Regular'),
+    url(${FONTS_URL}/Montserrat/montserrat-regular.eot?#iefix) format('embedded-opentype'),
+    url(${FONTS_URL}/Montserrat/montserrat-regular.woff2) format('woff2'),
+    url(${FONTS_URL}/Montserrat/montserrat-regular.woff) format('woff'),
+    url(${FONTS_URL}/Montserrat/montserrat-regular.ttf) format('truetype'),
+    url(${FONTS_URL}/Montserrat/montserrat-regular.svg#MontserratRegular) format('svg');
+  `,
+}
+
+// Font aziendale Montserrat Bold
+export const MontserratBoldFont = {
+  fontFamily: 'Montserrat',
+  fontStyle: 'normal',
+  fontWeight: 700,
+  fontDisplay: 'swap',
+  src: `
+    local('Montserrat Bold'), local('Montserrat-Bold'),
+    url(${FONTS_URL}/Montserrat/montserrat-bold.eot?#iefix) format('embedded-opentype'),
+    url(${FONTS_URL}/Montserrat/montserrat-bold.woff2) format('woff2'),
+    url(${FONTS_URL}/Montserrat/montserrat-bold.woff) format('woff'),
+    url(${FONTS_URL}/Montserrat/montserrat-bold.ttf) format('truetype'),
+    url(${FONTS_URL}/Montserrat/montserrat-bold.svg#MontserratBold) format('svg');
+  `,
+}
+
+// Font Ubuntu (mantenuto per compatibilità se necessario)
 export const UbuntuFont = {
   fontFamily: 'Ubuntu',
   fontStyle: 'normal',

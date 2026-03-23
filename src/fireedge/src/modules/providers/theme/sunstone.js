@@ -36,18 +36,18 @@ export default {
       200: '#f2c9c0',
       300: '#ebada0',
       400: '#e59181',
-      500: '#de7661',
-      600: '#d75a42',
-      700: '#c14a34',
-      800: '#a83b26',
-      900: '#8f2c18',
-      light: '#e59181',
-      main: '#d75a42', // Tonalità complementare al colore aziendale
-      dark: '#c14a34',
+      500: '#8b87cd',
+      600: '#49479c', // Purple gradient aziendale
+      700: '#3d3b83',
+      800: '#312f69',
+      900: '#25234f',
+      light: '#b9b7e1',
+      main: '#49479c', // Purple gradient aziendale
+      dark: '#3d3b83',
       contrastText: '#fff',
     },
     error: {
-      main: '#ef4b34', // Utilizziamo il colore aziendale anche per gli errori
+      main: '#ef4b34', // Orange aziendale anche per gli errori
       light: '#f78572',
       dark: '#d33f2a',
       contrastText: '#fff',
@@ -60,14 +60,18 @@ export default {
       main: '#4caf50',
       contrastText: '#fff',
     },
-    // Aggiungiamo anche queste proprietà per garantire che l'interfaccia
-    // sia completamente coerente, incluso il footer e la topbar
+    // Colori custom per gradient aziendale
+    accent: {
+      main: '#9b1f5e', // Pink gradient aziendale
+      contrastText: '#fff',
+    },
+    // Proprietà per interfaccia coerente
     footer: {
       color: '#fff',
-      backgroundColor: '#ef4b34',
+      backgroundColor: '#ef4b34', // Orange aziendale
     },
     topbar: {
-      background: '#ef4b34',
+      background: 'linear-gradient(135deg, #49479c 0%, #9b1f5e 100%)', // Gradient aziendale
       color: '#fff',
     },
   },

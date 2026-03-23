@@ -20,13 +20,13 @@ features:
 # Actions - Which buttons are visible to operate over the resources
 
 actions:
-  create_dialog: true
+  create_dialog: false
   import_dialog: false
-  update_dialog: true
-  instantiate_dialog: true
+  update_dialog: false
+  instantiate_dialog: false
   create_app_dialog: false # reference to create_dialog in marketplace-app-tab.yaml
-  clone: true
-  delete: true
+  clone: false
+  delete: false
   chown: false
   chgrp: false
   lock: true
@@ -52,19 +52,19 @@ info-tabs:
     information_panel:
       enabled: true
       actions:
-        rename: true
+        rename: false
     permissions_panel:
-      enabled: true
+      enabled: false
       actions:
-        chmod: true
+        chmod: false
     ownership_panel:
-      enabled: true
+      enabled: false
       actions:
-        chown: true
-        chgrp: true
+        chown: false
+        chgrp: false
 
   template:
-    enabled: true
+    enabled: false
 
 # Dialogs
 

@@ -8,11 +8,11 @@ resource_name: "VM"
 # Actions - Which buttons are visible to operate over the resources
 
 actions:
-  create_dialog: true
-  create_app_dialog: true # reference to create_dialog in marketplace-app-tab.yaml
+  create_dialog: false
+  create_app_dialog: false # reference to create_dialog in marketplace-app-tab.yaml
   deploy: false
-  migrate: true
-  live-migrate: true
+  migrate: false
+  live-migrate: false
   hold: true
   release: true
   suspend: true
@@ -23,10 +23,10 @@ actions:
   reboot-hard: true
   poweroff: true
   poweroff-hard: true
-  undeploy: true
-  undeploy-hard: true
-  terminate: true
-  terminate-hard: true
+  undeploy: false
+  undeploy-hard: false
+  terminate: false
+  terminate-hard: false
   resched: true
   unresched: true
   save_as_template: false
@@ -38,7 +38,7 @@ actions:
   ssh: true
   rdp: true
   edit_labels: false
-  backup: true  
+  backup: true
   restore: false
 
 # Filters - List of criteria to filter the resources
@@ -75,7 +75,7 @@ info-tabs:
     capacity_panel:
       enabled: true
       actions:
-        resize: true
+        resize: false
     lxc_panel:
       enabled: true
       actions:
@@ -99,8 +99,8 @@ info-tabs:
     enabled: true
     actions:
       disk-attach:
-        enabled: true
-      disk-detach: true
+        enabled: false
+      disk-detach: false
       disk-snapshot-create: true
       disk-snapshot-delete: true
       disk-snapshot-rename: true
@@ -117,12 +117,12 @@ info-tabs:
       nic-update: true
       sg-attach: true
       sg-detach: true
-      
+
   pci:
     enabled: true
     actions:
       pci-attach: true
-      pci-detach: true      
+      pci-detach: true
 
   snapshot:
     enabled: true

@@ -16,8 +16,9 @@
 import { colors as sunstoneColors } from '@modules/providers/theme/colors'
 import { alpha, colors as materialColors } from '@mui/material'
 
-const primaryColor = sunstoneColors.red[600] // Colore aziendale #ef4b34
-const secondaryColor = sunstoneColors.darkRed[400]
+// Fallback colors per garantire compatibilità
+const primaryColor = sunstoneColors.orange?.[600] || '#ef4b34'
+const secondaryColor = sunstoneColors.purple?.[600] || '#49479c'
 
 export const darkPalette = {
   mode: 'dark',
@@ -25,30 +26,30 @@ export const darkPalette = {
   // Primary color for app and MUI library
   primary: {
     main: primaryColor,
-    light: sunstoneColors.red[500],
-    dark: sunstoneColors.red[700],
+    light: sunstoneColors.orange?.[500] || '#f5664e',
+    dark: sunstoneColors.orange?.[700] || '#d33f2a',
     contrastText: '#FFFFFF',
   },
 
   // Secondary color for MUI library
   secondary: {
     main: secondaryColor,
-    light: sunstoneColors.darkRed[300],
-    dark: sunstoneColors.darkRed[500],
+    light: sunstoneColors.purple?.[300] || '#b9b7e1',
+    dark: sunstoneColors.purple?.[700] || '#3d3b83',
     contrastText: '#fff',
   },
 
   logo: {
-    color: sunstoneColors.white,
+    color: sunstoneColors.white || '#ffffff',
     spinnerColor: primaryColor,
-    textColorOpen: sunstoneColors.white,
-    textColorNebula: sunstoneColors.white,
+    textColorOpen: sunstoneColors.white || '#ffffff',
+    textColorNebula: sunstoneColors.white || '#ffffff',
     textColorBeta: primaryColor,
   },
 
   // Main container of the app
   mainContainer: {
-    backgroundColor: sunstoneColors.darkGrey[500],
+    backgroundColor: sunstoneColors.black || '#000000', // Black aziendale
   },
 
   // Buttons used in the app
@@ -57,144 +58,144 @@ export const darkPalette = {
       filled: {
         normal: {
           backgroundColor: primaryColor,
-          color: sunstoneColors.darkGrey[500],
+          color: sunstoneColors.white || '#ffffff',
           borderColor: primaryColor,
         },
         hover: {
-          backgroundColor: sunstoneColors.red[300],
-          color: sunstoneColors.darkGrey[500],
-          borderColor: sunstoneColors.red[300],
+          backgroundColor: sunstoneColors.orange?.[300] || '#f9a395',
+          color: sunstoneColors.white || '#ffffff',
+          borderColor: sunstoneColors.orange?.[300] || '#f9a395',
         },
         focus: {
-          backgroundColor: sunstoneColors.red[300],
-          color: sunstoneColors.darkGrey[500],
-          borderColor: sunstoneColors.red[300],
+          backgroundColor: sunstoneColors.orange?.[300] || '#f9a395',
+          color: sunstoneColors.white || '#ffffff',
+          borderColor: sunstoneColors.orange?.[300] || '#f9a395',
         },
         active: {
-          backgroundColor: sunstoneColors.red[300],
-          color: sunstoneColors.darkGrey[500],
-          borderColor: sunstoneColors.red[300],
+          backgroundColor: sunstoneColors.orange?.[300] || '#f9a395',
+          color: sunstoneColors.white || '#ffffff',
+          borderColor: sunstoneColors.orange?.[300] || '#f9a395',
         },
         disabled: {
-          backgroundColor: sunstoneColors.darkGrey[400],
-          color: sunstoneColors.grey[500],
-          borderColor: sunstoneColors.darkGrey[400],
+          backgroundColor: sunstoneColors.darkGrey?.[400] || '#383945',
+          color: sunstoneColors.grey?.[500] || '#8f9392',
+          borderColor: sunstoneColors.darkGrey?.[400] || '#383945',
         },
       },
       outlined: {
         normal: {
           backgroundColor: 'transparent',
-          color: sunstoneColors.grey[100],
+          color: sunstoneColors.grey?.[100] || '#f5f5f5',
           borderColor: primaryColor,
         },
         hover: {
           backgroundColor: 'transparent',
-          color: sunstoneColors.red[100],
+          color: sunstoneColors.orange?.[100] || '#fde0dc',
           borderColor: primaryColor,
         },
         focus: {
           backgroundColor: 'transparent',
-          color: sunstoneColors.red[100],
+          color: sunstoneColors.orange?.[100] || '#fde0dc',
           borderColor: primaryColor,
         },
         active: {
           backgroundColor: 'transparent',
-          color: sunstoneColors.red[100],
+          color: sunstoneColors.orange?.[100] || '#fde0dc',
           borderColor: primaryColor,
         },
         disabled: {
           backgroundColor: 'transparent',
-          color: sunstoneColors.darkGrey[100],
-          borderColor: sunstoneColors.darkGrey[100],
+          color: sunstoneColors.darkGrey?.[100] || '#7a7c83',
+          borderColor: sunstoneColors.darkGrey?.[100] || '#7a7c83',
         },
       },
     },
     secondary: {
       filled: {
         normal: {
-          backgroundColor: sunstoneColors.darkGrey[300],
-          color: sunstoneColors.grey[100],
-          borderColor: sunstoneColors.darkGrey[300],
+          backgroundColor: secondaryColor,
+          color: sunstoneColors.white || '#ffffff',
+          borderColor: secondaryColor,
         },
         hover: {
-          backgroundColor: sunstoneColors.darkGrey[200],
-          color: sunstoneColors.grey[100],
+          backgroundColor: sunstoneColors.purple?.[500] || '#8b87cd',
+          color: sunstoneColors.white || '#ffffff',
           borderColor: primaryColor,
         },
         active: {
           backgroundColor: alpha(primaryColor, 0.12),
-          color: sunstoneColors.grey[100],
+          color: sunstoneColors.white || '#ffffff',
           borderColor: primaryColor,
         },
         focus: {
           backgroundColor: alpha(primaryColor, 0.12),
-          color: sunstoneColors.grey[100],
+          color: sunstoneColors.white || '#ffffff',
           borderColor: primaryColor,
         },
         disabled: {
-          backgroundColor: sunstoneColors.darkGrey[400],
-          color: sunstoneColors.grey[500],
-          borderColor: sunstoneColors.darkGrey[400],
+          backgroundColor: sunstoneColors.darkGrey?.[400] || '#383945',
+          color: sunstoneColors.grey?.[500] || '#8f9392',
+          borderColor: sunstoneColors.darkGrey?.[400] || '#383945',
         },
       },
       outlined: {
         normal: {
           backgroundColor: 'transparent',
-          color: sunstoneColors.grey[200],
-          borderColor: sunstoneColors.grey[200],
+          color: sunstoneColors.grey?.[200] || '#ededed',
+          borderColor: secondaryColor,
         },
         hover: {
           backgroundColor: alpha(primaryColor, 0.12),
-          color: sunstoneColors.grey[100],
+          color: sunstoneColors.grey?.[100] || '#f5f5f5',
           borderColor: primaryColor,
         },
         active: {
           backgroundColor: alpha(primaryColor, 0.12),
-          color: sunstoneColors.grey[100],
+          color: sunstoneColors.grey?.[100] || '#f5f5f5',
           borderColor: primaryColor,
         },
         focus: {
           backgroundColor: alpha(primaryColor, 0.12),
-          color: sunstoneColors.grey[100],
+          color: sunstoneColors.grey?.[100] || '#f5f5f5',
           borderColor: primaryColor,
         },
         disabled: {
           backgroundColor: 'transparent',
-          color: sunstoneColors.darkGrey[100],
-          borderColor: sunstoneColors.darkGrey[100],
+          color: sunstoneColors.darkGrey?.[100] || '#7a7c83',
+          borderColor: sunstoneColors.darkGrey?.[100] || '#7a7c83',
         },
       },
       outlinedIcon: {
         normal: {
           backgroundColor: 'transparent',
-          color: sunstoneColors.grey[200],
-          borderColor: sunstoneColors.grey[200],
+          color: sunstoneColors.grey?.[200] || '#ededed',
+          borderColor: secondaryColor,
         },
         hover: {
           backgroundColor: alpha(primaryColor, 0.12),
-          color: sunstoneColors.grey[100],
+          color: sunstoneColors.grey?.[100] || '#f5f5f5',
           borderColor: primaryColor,
         },
         active: {
           backgroundColor: alpha(primaryColor, 0.12),
-          color: sunstoneColors.grey[100],
+          color: sunstoneColors.grey?.[100] || '#f5f5f5',
           borderColor: primaryColor,
         },
         focus: {
           backgroundColor: alpha(primaryColor, 0.12),
-          color: sunstoneColors.grey[100],
+          color: sunstoneColors.grey?.[100] || '#f5f5f5',
           borderColor: primaryColor,
         },
         disabled: {
           backgroundColor: 'transparent',
-          color: sunstoneColors.darkGrey[100],
-          borderColor: sunstoneColors.darkGrey[100],
+          color: sunstoneColors.darkGrey?.[100] || '#7a7c83',
+          borderColor: sunstoneColors.darkGrey?.[100] || '#7a7c83',
         },
       },
       noborder: {
         normal: {
           backgroundColor: 'transparent',
-          color: sunstoneColors.grey[200],
+          color: sunstoneColors.grey?.[200] || '#ededed',
         },
         hover: {
           backgroundColor: 'transparent',
@@ -202,7 +203,7 @@ export const darkPalette = {
         },
         disabled: {
           backgroundColor: 'transparent',
-          color: sunstoneColors.darkGrey[100],
+          color: sunstoneColors.darkGrey?.[100] || '#7a7c83',
         },
       },
     },
@@ -210,28 +211,28 @@ export const darkPalette = {
       outlined: {
         normal: {
           backgroundColor: 'transparent',
-          color: sunstoneColors.red[600], // Utilizziamo il colore aziendale per coerenza
-          borderColor: sunstoneColors.red[600],
+          color: primaryColor, // Orange aziendale per coerenza
+          borderColor: primaryColor,
         },
         hover: {
-          backgroundColor: sunstoneColors.red[600],
-          color: sunstoneColors.white,
-          borderColor: sunstoneColors.red[600],
+          backgroundColor: primaryColor,
+          color: sunstoneColors.white || '#ffffff',
+          borderColor: primaryColor,
         },
         active: {
-          backgroundColor: sunstoneColors.red[600],
-          color: sunstoneColors.white,
-          borderColor: sunstoneColors.red[600],
+          backgroundColor: primaryColor,
+          color: sunstoneColors.white || '#ffffff',
+          borderColor: primaryColor,
         },
         focus: {
-          backgroundColor: sunstoneColors.red[600],
-          color: sunstoneColors.white,
-          borderColor: sunstoneColors.red[600],
+          backgroundColor: primaryColor,
+          color: sunstoneColors.white || '#ffffff',
+          borderColor: primaryColor,
         },
         disabled: {
           backgroundColor: 'transparent',
-          textColor: sunstoneColors.grey[100],
-          borderColor: sunstoneColors.grey[100],
+          textColor: sunstoneColors.grey?.[100] || '#f5f5f5',
+          borderColor: sunstoneColors.grey?.[100] || '#f5f5f5',
         },
       },
     },
@@ -241,17 +242,17 @@ export const darkPalette = {
   tables: {
     cards: {
       normal: {
-        backgroundColor: sunstoneColors.darkGrey[400],
+        backgroundColor: sunstoneColors.darkGrey?.[400] || '#383945',
         hover: {
-          backgroundColor: sunstoneColors.darkGrey[300],
+          backgroundColor: sunstoneColors.darkGrey?.[300] || '#4e505a',
         },
       },
       pressed: {
-        backgroundColor: sunstoneColors.darkGrey[400],
-        borderColor: sunstoneColors.red[500],
+        backgroundColor: sunstoneColors.darkGrey?.[400] || '#383945',
+        borderColor: primaryColor,
         hover: {
-          backgroundColor: sunstoneColors.darkGrey[300],
-          borderColor: sunstoneColors.red[500],
+          backgroundColor: sunstoneColors.darkGrey?.[300] || '#4e505a',
+          borderColor: primaryColor,
         },
       },
     },
@@ -266,35 +267,35 @@ export const darkPalette = {
   tabs: {
     header: {
       borderColor: primaryColor,
-      insideBorderColor: sunstoneColors.darkGrey[400],
-      indicatorColor: sunstoneColors.red[600],
-      backgroundColor: sunstoneColors.darkGrey[400],
-      color: sunstoneColors.grey[400],
+      insideBorderColor: sunstoneColors.darkGrey?.[400] || '#383945',
+      indicatorColor: primaryColor,
+      backgroundColor: sunstoneColors.darkGrey?.[400] || '#383945',
+      color: sunstoneColors.grey?.[400] || '#c7c9c8',
       hover: {
-        backgroundColor: sunstoneColors.darkGrey[300],
-        color: sunstoneColors.grey[400],
+        backgroundColor: sunstoneColors.darkGrey?.[300] || '#4e505a',
+        color: sunstoneColors.grey?.[400] || '#c7c9c8',
       },
       selected: {
-        backgroundColor: sunstoneColors.darkGrey[400],
-        color: sunstoneColors.grey[200],
+        backgroundColor: sunstoneColors.darkGrey?.[400] || '#383945',
+        color: sunstoneColors.grey?.[200] || '#ededed',
       },
     },
     content: {
       borderColor: primaryColor,
-      backgroundColor: sunstoneColors.darkGrey[400],
+      backgroundColor: sunstoneColors.darkGrey?.[400] || '#383945',
     },
   },
 
   // Search bar of the tables
   searchBar: {
     normal: {
-      backgroundColor: sunstoneColors.darkGrey[300],
-      color: sunstoneColors.grey[300],
-      borderColor: sunstoneColors.darkGrey[300],
+      backgroundColor: sunstoneColors.darkGrey?.[300] || '#4e505a',
+      color: sunstoneColors.grey?.[300] || '#e9e9e9',
+      borderColor: sunstoneColors.darkGrey?.[300] || '#4e505a',
     },
     hover: {
-      backgroundColor: sunstoneColors.darkGrey[200],
-      color: sunstoneColors.grey[300],
+      backgroundColor: sunstoneColors.darkGrey?.[200] || '#64656e',
+      color: sunstoneColors.grey?.[300] || '#e9e9e9',
       borderColor: primaryColor,
     },
     focus: {
@@ -303,27 +304,27 @@ export const darkPalette = {
       borderColor: primaryColor,
     },
     icon: {
-      color: sunstoneColors.grey[300],
+      color: sunstoneColors.grey?.[300] || '#e9e9e9',
     },
   },
 
   // Sidebar menu colors
   sidebar: {
-    backgroundColorSelectedLink: sunstoneColors.darkGrey[200],
-    backgroundColorSelectedCollapse: sunstoneColors.darkGrey[200],
-    backgroundColorHover: sunstoneColors.darkGrey[300],
-    colorTextParent: sunstoneColors.grey[200],
+    backgroundColorSelectedLink: sunstoneColors.darkGrey?.[200] || '#64656e',
+    backgroundColorSelectedCollapse: sunstoneColors.darkGrey?.[200] || '#64656e',
+    backgroundColorHover: sunstoneColors.darkGrey?.[300] || '#4e505a',
+    colorTextParent: sunstoneColors.grey?.[200] || '#ededed',
     colorTextChildSelected: primaryColor,
   },
 
   // Scrollbar color
   scrollbar: {
-    color: sunstoneColors.grey[400],
+    color: sunstoneColors.grey?.[400] || '#c7c9c8',
   },
 
   // Login colors
   login: {
-    backgroundColor: sunstoneColors.darkGrey[400],
+    backgroundColor: sunstoneColors.darkGrey?.[400] || '#383945',
   },
 
   // Switch between card and list component
@@ -331,25 +332,25 @@ export const darkPalette = {
     button: {
       normal: {
         backgroundColor: 'transparent',
-        borderColor: sunstoneColors.grey[200],
-        color: sunstoneColors.grey[100],
+        borderColor: sunstoneColors.grey?.[200] || '#ededed',
+        color: sunstoneColors.grey?.[100] || '#f5f5f5',
       },
       hover: {
-        backgroundColor: sunstoneColors.darkGrey[400],
+        backgroundColor: sunstoneColors.darkGrey?.[400] || '#383945',
       },
       selected: {
         backgroundColor: alpha(primaryColor, 0.4),
       },
     },
     icon: {
-      color: sunstoneColors.grey[100],
+      color: sunstoneColors.grey?.[100] || '#f5f5f5',
     },
   },
 
   // Breadcrumb colors
   breadCrumb: {
     title: {
-      color: sunstoneColors.grey[100],
+      color: sunstoneColors.grey?.[100] || '#f5f5f5',
     },
     navigate: {
       color: primaryColor,
@@ -363,28 +364,28 @@ export const darkPalette = {
   },
 
   accentColor: {
-    main: sunstoneColors.yellow[700],
+    main: sunstoneColors.pink?.[600] || '#9b1f5e', // Pink gradient aziendale
   },
   common: {
-    black: sunstoneColors.black,
-    white: sunstoneColors.white,
+    black: sunstoneColors.black || '#000000',
+    white: sunstoneColors.white || '#ffffff',
   },
   background: {
     paper: '#2a2d3d',
-    default: '#222431',
+    default: sunstoneColors.black || '#000000', // Black aziendale
   },
 
-  // Topbar colors
+  // Topbar colors con gradient aziendale
   topbar: {
-    backgroundColor: primaryColor, // Utilizziamo il colore aziendale per la topbar
-    color: sunstoneColors.white,
-    borderBottomColor: sunstoneColors.darkGrey[100],
+    backgroundColor: `linear-gradient(135deg, ${sunstoneColors.purple?.[600] || '#49479c'} 0%, ${sunstoneColors.pink?.[600] || '#9b1f5e'} 100%)`,
+    color: sunstoneColors.white || '#ffffff',
+    borderBottomColor: sunstoneColors.darkGrey?.[100] || '#7a7c83',
   },
 
   // Footer colors
   footer: {
-    backgroundColor: primaryColor, // Utilizziamo il colore aziendale per il footer
-    color: sunstoneColors.white,
+    backgroundColor: primaryColor, // Orange aziendale
+    color: sunstoneColors.white || '#ffffff',
   },
 
   // Graphs colors
@@ -435,7 +436,7 @@ export const darkPalette = {
     host: {
       cpu: {
         free: {
-          real: '#C93F7A',
+          real: sunstoneColors.pink?.[600] || '#9b1f5e', // Pink gradient aziendale
           forecast: '#A892E1',
           forecastFar: '#FF7D2E',
         },
@@ -467,11 +468,11 @@ export const darkPalette = {
       },
       networks: {
         netDownloadSpeed: primaryColor,
-        netUploadSpeed: sunstoneColors.grey[300],
+        netUploadSpeed: secondaryColor,
       },
       disks: {
         diskReadIOPS: primaryColor,
-        diskWriteIOPS: sunstoneColors.grey[300],
+        diskWriteIOPS: secondaryColor,
       },
       hostCpu: {
         real: primaryColor,
@@ -481,7 +482,7 @@ export const darkPalette = {
       },
     },
     axis: {
-      color: sunstoneColors.white,
+      color: sunstoneColors.white || '#ffffff',
     },
   },
 
@@ -544,11 +545,11 @@ export const darkPalette = {
     300: '#e95f48',
     400: '#e34e3b',
     500: '#dd452c',
-    600: '#ef4b34', // Colore aziendale
+    600: '#ef4b34', // Orange aziendale
     700: '#d33f2a',
     800: '#c61414',
     light: '#ee6d58',
-    main: '#ef4b34', // Colore aziendale come main
+    main: '#ef4b34', // Orange aziendale come main
     dark: '#d33f2a',
     contrastText: '#FFFFFF',
   },
@@ -567,9 +568,9 @@ export const darkPalette = {
     contrastText: '#FFFFFF',
   },
   info: {
-    light: '#64b5f6',
-    main: '#2196f3',
-    dark: '#01579b',
+    light: sunstoneColors.purple[300],
+    main: sunstoneColors.purple[600], // Purple gradient aziendale
+    dark: sunstoneColors.purple[700],
     contrastText: '#FFFFFF',
   },
   success: {

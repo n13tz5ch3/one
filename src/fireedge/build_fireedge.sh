@@ -23,7 +23,7 @@ fi
 NVM_DIR="$HOME/.nvm"
 REMOTE_PATH="/usr/lib/one/fireedge/dist/"
 REMOTE_SUDO="sudo"
-NODE_VERSION="16"
+NODE_VERSION="20"
 
 # === RILEVA SISTEMA OPERATIVO ===
 OS_TYPE=$(uname -s)
@@ -80,14 +80,23 @@ scp -r dist/* "$REMOTE_USER@$REMOTE_HOST:/tmp/fireedge_build/"
 # === INSTALLAZIONE SU SERVER ===
 echo "🔄 Aggiorno cartella FireEdge sul server..."
 ssh "$REMOTE_USER@$REMOTE_HOST" "
+    set -e
     $REMOTE_SUDO rm -rf $REMOTE_PATH/* &&
     $REMOTE_SUDO cp -r /tmp/fireedge_build/* $REMOTE_PATH/ &&
     rm -rf /tmp/fireedge_build
-    $( $RESTART && echo "&& $REMOTE_SUDO systemctl restart opennebula-fireedge" )
-"
+" || {
+  echo "❌ Deploy sul server fallito"
+  exit 1
+}
 
+# === (OPZIONALE) RIAVVIO SERVIZIO ===
 if $RESTART; then
-    echo "✅ FireEdge ricompilato e riavviato su $REMOTE_HOST!"
+  echo "🔁 Riavvio opennebula-fireedge su $REMOTE_HOST..."
+  ssh "$REMOTE_USER@$REMOTE_HOST" "$REMOTE_SUDO systemctl restart opennebula-fireedge" || {
+    echo "❌ Riavvio del servizio fallito"
+    exit 1
+  }
+  echo "✅ FireEdge ricompilato e riavviato su $REMOTE_HOST!"
 else
-    echo "✅ FireEdge ricompilato su $REMOTE_HOST (nessun riavvio eseguito)"
+  echo "✅ FireEdge ricompilato su $REMOTE_HOST (nessun riavvio eseguito)"
 fi

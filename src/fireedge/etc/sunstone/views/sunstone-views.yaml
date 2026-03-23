@@ -8,6 +8,8 @@
 #
 # logo: custom_logo.png
 
+logo: nextgcloud_a.png
+
 groups:
     oneadmin:
         - admin

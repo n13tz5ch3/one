@@ -15,7 +15,7 @@
  * ------------------------------------------------------------------------- */
 import * as Setting from '@modules/constants/setting'
 
-export const BY = { text: 'by NextGCloud', url: 'https://www.nextgcloud.com/' }
+export const BY = { text: 'by Next G Cloud', url: 'https://www.nextgcloud.com/' }
 export const SUPPORT_WEBSITE = 'https://www.nextgcloud.com/contact/'
 export const COMMUNITY_WEBSITE = 'https://opennebula.io/usec'
 export const AUTH_APPS = [

@@ -40,7 +40,8 @@ const Header = memo(() => {
   const { fixMenu } = useGeneralApi()
   const { appTitle, isBeta, withGroupSwitcher } = useGeneral()
 
-  const appAsSentence = useMemo(() => sentenceCase(appTitle), [appTitle])
+  // const appAsSentence = useMemo(() => sentenceCase(appTitle), [appTitle])
+  const appAsSentence = 'SunnyCloud'
 
   const theme = useTheme()
   const classes = useMemo(() => styles(theme), [theme])

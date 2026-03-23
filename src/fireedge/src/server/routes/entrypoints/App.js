@@ -125,7 +125,7 @@ router.get('*', async (req, res) => {
     <!DOCTYPE html>
     <html lang="en">
     <head>
-      <title>${upperCaseFirst(appName ?? 'FireEdge')} by OpenNebula</title>
+      <title>${upperCaseFirst('sunnycloud')} by Next G Cloud</title>
       ${faviconLink}
       <meta name="theme-color" content="#ffffff">
       <meta name="viewport" content="minimum-scale=1, initial-scale=1, width=device-width">

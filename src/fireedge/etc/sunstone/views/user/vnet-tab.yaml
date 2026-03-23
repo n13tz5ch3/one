@@ -10,7 +10,7 @@ resource_name: "VIRTUAL-NETWORK"
 actions:
   create_dialog: false
   import_dialog: false
-  instantiate_dialog: true
+  instantiate_dialog: false
   reserve_dialog: true
   update_dialog: true
   change_cluster: false
@@ -41,7 +41,7 @@ info-tabs:
     permissions_panel:
       enabled: true
       actions:
-        chmod: true
+        chmod: false
     ownership_panel:
       enabled: true
       actions:

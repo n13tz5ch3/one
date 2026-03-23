@@ -16,8 +16,9 @@
 import { colors as sunstoneColors } from '@modules/providers/theme/colors'
 import { alpha, colors as materialColors } from '@mui/material'
 
-const primaryColor = sunstoneColors.red[600] // Colore aziendale #ef4b34
-const secondaryColor = sunstoneColors.grey[600]
+// Fallback colors per garantire compatibilità
+const primaryColor = sunstoneColors.orange?.[600] || '#ef4b34'
+const secondaryColor = sunstoneColors.purple?.[600] || '#49479c'
 
 export const lightPalette = {
   mode: 'light',
@@ -25,30 +26,30 @@ export const lightPalette = {
   // Primary color for app and MUI library
   primary: {
     main: primaryColor,
-    light: sunstoneColors.red[500],
-    dark: sunstoneColors.red[700],
+    light: sunstoneColors.orange?.[500] || '#f5664e',
+    dark: sunstoneColors.orange?.[700] || '#d33f2a',
     contrastText: '#FFFFFF',
   },
 
   // Secondary color for MUI library
   secondary: {
     main: secondaryColor,
-    light: sunstoneColors.grey[500],
-    dark: sunstoneColors.grey[700],
+    light: sunstoneColors.purple?.[500] || '#8b87cd',
+    dark: sunstoneColors.purple?.[700] || '#3d3b83',
     contrastText: '#fff',
   },
 
   logo: {
     color: primaryColor,
-    spinnerColor: sunstoneColors.white,
+    spinnerColor: sunstoneColors.white || '#ffffff',
     textColorOpen: primaryColor,
     textColorNebula: primaryColor,
-    textColorBeta: sunstoneColors.white,
+    textColorBeta: sunstoneColors.white || '#ffffff',
   },
 
   // Main container of the app
   mainContainer: {
-    backgroundColor: sunstoneColors.grey[100],
+    backgroundColor: sunstoneColors.grey?.[100] || '#f5f5f5',
   },
 
   // Buttons used in the app
@@ -61,19 +62,19 @@ export const lightPalette = {
           borderColor: primaryColor,
         },
         hover: {
-          backgroundColor: sunstoneColors.red[700],
+          backgroundColor: sunstoneColors.orange[700],
           color: sunstoneColors.white,
-          borderColor: sunstoneColors.red[700],
+          borderColor: sunstoneColors.orange[700],
         },
         focus: {
-          backgroundColor: sunstoneColors.red[700],
+          backgroundColor: sunstoneColors.orange[700],
           color: sunstoneColors.white,
-          borderColor: sunstoneColors.red[700],
+          borderColor: sunstoneColors.orange[700],
         },
         active: {
-          backgroundColor: sunstoneColors.red[700],
+          backgroundColor: sunstoneColors.orange[700],
           color: sunstoneColors.white,
-          borderColor: sunstoneColors.red[700],
+          borderColor: sunstoneColors.orange[700],
         },
         disabled: {
           backgroundColor: sunstoneColors.grey[300],
@@ -88,17 +89,17 @@ export const lightPalette = {
           borderColor: primaryColor,
         },
         hover: {
-          backgroundColor: alpha(sunstoneColors.red[700], 0.12),
+          backgroundColor: alpha(sunstoneColors.orange[700], 0.12),
           color: sunstoneColors.darkGrey[500],
           borderColor: primaryColor,
         },
         focus: {
-          backgroundColor: sunstoneColors.red[700],
+          backgroundColor: sunstoneColors.orange[700],
           color: sunstoneColors.white,
           borderColor: primaryColor,
         },
         active: {
-          backgroundColor: sunstoneColors.red[700],
+          backgroundColor: sunstoneColors.orange[700],
           color: sunstoneColors.white,
           borderColor: primaryColor,
         },
@@ -112,23 +113,23 @@ export const lightPalette = {
     secondary: {
       filled: {
         normal: {
-          backgroundColor: sunstoneColors.grey[300],
-          color: sunstoneColors.darkGrey[400],
-          borderColor: sunstoneColors.grey[300],
+          backgroundColor: secondaryColor,
+          color: sunstoneColors.white,
+          borderColor: secondaryColor,
         },
         hover: {
-          backgroundColor: sunstoneColors.grey[200],
-          color: sunstoneColors.darkGrey[400],
+          backgroundColor: sunstoneColors.purple[700],
+          color: sunstoneColors.white,
           borderColor: primaryColor,
         },
         active: {
           backgroundColor: alpha(primaryColor, 0.1),
-          color: sunstoneColors.darkGrey[400],
+          color: sunstoneColors.white,
           borderColor: primaryColor,
         },
         focus: {
           backgroundColor: alpha(primaryColor, 0.1),
-          color: sunstoneColors.darkGrey[400],
+          color: sunstoneColors.white,
           borderColor: primaryColor,
         },
         disabled: {
@@ -141,7 +142,7 @@ export const lightPalette = {
         normal: {
           backgroundColor: 'transparent',
           color: sunstoneColors.darkGrey[400],
-          borderColor: sunstoneColors.darkGrey[400],
+          borderColor: secondaryColor,
         },
         hover: {
           backgroundColor: sunstoneColors.grey[200],
@@ -149,12 +150,12 @@ export const lightPalette = {
           borderColor: primaryColor,
         },
         active: {
-          backgroundColor: alpha(sunstoneColors.red[700], 0.12),
+          backgroundColor: alpha(sunstoneColors.orange[700], 0.12),
           color: sunstoneColors.darkGrey[400],
           borderColor: primaryColor,
         },
         focus: {
-          backgroundColor: alpha(sunstoneColors.red[700], 0.12),
+          backgroundColor: alpha(sunstoneColors.orange[700], 0.12),
           color: sunstoneColors.darkGrey[400],
           borderColor: primaryColor,
         },
@@ -168,7 +169,7 @@ export const lightPalette = {
         normal: {
           backgroundColor: 'transparent',
           color: sunstoneColors.darkGrey[400],
-          borderColor: sunstoneColors.darkGrey[400],
+          borderColor: secondaryColor,
         },
         hover: {
           backgroundColor: sunstoneColors.grey[200],
@@ -176,12 +177,12 @@ export const lightPalette = {
           borderColor: primaryColor,
         },
         active: {
-          backgroundColor: alpha(sunstoneColors.red[700], 0.12),
+          backgroundColor: alpha(sunstoneColors.orange[700], 0.12),
           color: sunstoneColors.darkGrey[400],
           borderColor: primaryColor,
         },
         focus: {
-          backgroundColor: alpha(sunstoneColors.red[700], 0.12),
+          backgroundColor: alpha(sunstoneColors.orange[700], 0.12),
           color: sunstoneColors.darkGrey[400],
           borderColor: primaryColor,
         },
@@ -210,23 +211,23 @@ export const lightPalette = {
       outlined: {
         normal: {
           backgroundColor: 'transparent',
-          color: sunstoneColors.red[600], // Utilizziamo il colore aziendale per coerenza
-          borderColor: sunstoneColors.red[600],
+          color: primaryColor, // Orange aziendale per coerenza
+          borderColor: primaryColor,
         },
         hover: {
-          backgroundColor: sunstoneColors.red[600],
+          backgroundColor: primaryColor,
           color: sunstoneColors.white,
-          borderColor: sunstoneColors.red[600],
+          borderColor: primaryColor,
         },
         active: {
-          backgroundColor: sunstoneColors.red[600],
+          backgroundColor: primaryColor,
           color: sunstoneColors.white,
-          borderColor: sunstoneColors.red[600],
+          borderColor: primaryColor,
         },
         focus: {
-          backgroundColor: sunstoneColors.red[600],
+          backgroundColor: primaryColor,
           color: sunstoneColors.white,
-          borderColor: sunstoneColors.red[600],
+          borderColor: primaryColor,
         },
         disabled: {
           backgroundColor: sunstoneColors.grey[300],
@@ -248,10 +249,10 @@ export const lightPalette = {
       },
       pressed: {
         backgroundColor: sunstoneColors.white,
-        borderColor: sunstoneColors.red[500],
+        borderColor: primaryColor,
         hover: {
           backgroundColor: sunstoneColors.grey[200],
-          borderColor: sunstoneColors.red[500],
+          borderColor: primaryColor,
         },
       },
     },
@@ -265,7 +266,7 @@ export const lightPalette = {
   // Info tabs of resources
   tabs: {
     header: {
-      borderColor: sunstoneColors.red[500],
+      borderColor: primaryColor,
       insideBorderColor: sunstoneColors.grey[400],
       indicatorColor: primaryColor,
       backgroundColor: sunstoneColors.white,
@@ -280,7 +281,7 @@ export const lightPalette = {
       },
     },
     content: {
-      borderColor: sunstoneColors.red[500],
+      borderColor: primaryColor,
       backgroundColor: sunstoneColors.white,
     },
   },
@@ -363,7 +364,7 @@ export const lightPalette = {
   },
 
   accentColor: {
-    main: sunstoneColors.yellow[700],
+    main: sunstoneColors.pink[600], // Pink gradient aziendale
   },
   common: {
     common: {
@@ -376,9 +377,9 @@ export const lightPalette = {
     default: '#F2F4F8',
   },
 
-  // Topbar colors
+  // Topbar colors con gradient aziendale
   topbar: {
-    backgroundColor: primaryColor, // Utilizziamo il colore aziendale per la topbar
+    backgroundColor: `linear-gradient(135deg, ${sunstoneColors.purple[600]} 0%, ${sunstoneColors.pink[600]} 100%)`,
     color: sunstoneColors.white,
     borderBottomColor: sunstoneColors.grey[400],
   },
@@ -476,11 +477,11 @@ export const lightPalette = {
       },
       networks: {
         netDownloadSpeed: primaryColor,
-        netUploadSpeed: sunstoneColors.grey[600],
+        netUploadSpeed: secondaryColor,
       },
       disks: {
         diskReadIOPS: primaryColor,
-        diskWriteIOPS: sunstoneColors.grey[600],
+        diskWriteIOPS: secondaryColor,
       },
       hostCpu: {
         real: primaryColor,
@@ -490,7 +491,7 @@ export const lightPalette = {
       },
     },
     axis: {
-      color: sunstoneColors.black,
+      color: sunstoneColors.black, // Black aziendale
     },
   },
 
@@ -553,11 +554,11 @@ export const lightPalette = {
     300: '#e95f48',
     400: '#e34e3b',
     500: '#dd452c',
-    600: '#ef4b34', // Colore aziendale
+    600: '#ef4b34', // Orange aziendale
     700: '#d33f2a',
     800: '#c61414',
     light: '#ee6d58',
-    main: '#ef4b34', // Colore aziendale come main
+    main: '#ef4b34', // Orange aziendale come main
     dark: '#d33f2a',
     contrastText: '#FFFFFF',
   },
@@ -576,10 +577,10 @@ export const lightPalette = {
     contrastText: '#000000',
   },
   info: {
-    light: '#64b5f6',
-    main: '#2196f3',
-    dark: '#01579b',
-    contrastText: '#000000',
+    light: sunstoneColors.purple[300],
+    main: sunstoneColors.purple[600], // Purple gradient aziendale
+    dark: sunstoneColors.purple[700],
+    contrastText: '#FFFFFF',
   },
   success: {
     100: '#bce1bd',

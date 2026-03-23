@@ -17,7 +17,14 @@
 import { createTheme, ThemeOptions, colors, alpha } from '@mui/material'
 import { NavArrowDown as ExpandMoreIcon } from 'iconoir-react'
 
-import { UbuntuFont } from '@modules/providers/theme/fonts'
+import {
+  DmSansFont,
+  DmSansBoldFont,
+  MontserratFont,
+  MontserratBoldFont,
+  UbuntuFont,
+} from '@modules/providers/theme/fonts'
+// import { UbuntuFont } from '@modules/providers/theme/fonts'
 import { SCHEMES } from '@ConstantsModule'
 
 import { lightPalette, darkPalette } from '@modules/providers/theme/palettes'
@@ -30,6 +37,7 @@ const { grey } = colors
 const white = '#ffffff'
 
 const systemFont = [
+  'DmSans', // Font aziendale come priorità principale
   '-apple-system',
   'BlinkMacSystemFont',
   '"Segoe UI"',
@@ -95,11 +103,11 @@ const createAppTheme = (appTheme, mode = SCHEMES.DARK) => {
         300: '#e95f48',
         400: '#e34e3b',
         500: '#dd452c',
-        600: '#ef4b34', // Colore aziendale
+        600: '#ef4b34', // Orange aziendale
         700: '#d33f2a',
         800: '#c61414',
         light: '#ee6d58',
-        main: '#ef4b34', // Colore aziendale come main
+        main: '#ef4b34', // Orange aziendale come main
         dark: '#d33f2a',
         contrastText: white,
       },
@@ -118,9 +126,9 @@ const createAppTheme = (appTheme, mode = SCHEMES.DARK) => {
         contrastText: currentPalette.primary.contrastText,
       },
       info: {
-        light: '#64b5f6',
-        main: '#2196f3',
-        dark: '#01579b',
+        light: sunstoneColors.purple[300], // Purple gradient aziendale
+        main: sunstoneColors.purple[600], // Purple gradient aziendale
+        dark: sunstoneColors.purple[700],
         contrastText: currentPalette.primary.contrastText,
       },
       success: {
@@ -143,6 +151,13 @@ const createAppTheme = (appTheme, mode = SCHEMES.DARK) => {
         dark: grey[700],
         contrastText: white,
       },
+      // Aggiungiamo palette accent per il pink gradient aziendale
+      accent: {
+        light: sunstoneColors.pink[300],
+        main: sunstoneColors.pink[600], // Pink gradient aziendale
+        dark: sunstoneColors.pink[700],
+        contrastText: white,
+      },
     },
     breakpoints: {
       values: breakpoints,
@@ -152,7 +167,7 @@ const createAppTheme = (appTheme, mode = SCHEMES.DARK) => {
       ...heightBreakpoints,
     },
     typography: {
-      fontFamily: [UbuntuFont.fontFamily, ...systemFont].join(','),
+      fontFamily: [DmSansFont.fontFamily, ...systemFont].join(','), // DmSans come font principale
       fontFamilyCode: [
         'Consolas',
         'Menlo',
@@ -164,67 +179,84 @@ const createAppTheme = (appTheme, mode = SCHEMES.DARK) => {
       fontFamilySystem: systemFont.join(','),
       h1: {
         fontSize: 'clamp(2.625rem, 1.2857rem + 3.5714vw, 4rem)',
-        fontWeight: 800,
+        fontWeight: 700, // Bold aziendale
         lineHeight: 78 / 70,
+        fontFamily: DmSansBoldFont.fontFamily, // Font aziendale
       },
       h2: {
         fontSize: 'clamp(1.5rem, 0.9643rem + 1.4286vw, 2.25rem)',
-        fontWeight: 800,
+        fontWeight: 700, // Bold aziendale
         lineHeight: 44 / 36,
+        fontFamily: DmSansBoldFont.fontFamily, // Font aziendale
       },
       h3: {
         fontSize: defaultTheme.typography.pxToRem(36),
         lineHeight: 44 / 36,
         letterSpacing: 0,
+        fontWeight: 700, // Bold aziendale
+        fontFamily: DmSansBoldFont.fontFamily, // Font aziendale
       },
       h4: {
         fontSize: defaultTheme.typography.pxToRem(28),
         lineHeight: 42 / 28,
         letterSpacing: 0,
+        fontWeight: 700, // Bold aziendale
+        fontFamily: DmSansBoldFont.fontFamily, // Font aziendale
       },
       h5: {
         fontSize: defaultTheme.typography.pxToRem(24),
         lineHeight: 36 / 24,
         letterSpacing: 0,
+        fontWeight: 700, // Bold aziendale
+        fontFamily: DmSansBoldFont.fontFamily, // Font aziendale
       },
       h6: {
         fontSize: defaultTheme.typography.pxToRem(20),
         lineHeight: 30 / 20,
         letterSpacing: 0,
+        fontWeight: 700, // Bold aziendale
+        fontFamily: DmSansBoldFont.fontFamily, // Font aziendale
       },
       button: {
         fontSize: defaultTheme.typography.pxToRem(12),
         textTransform: 'initial',
-        fontWeight: 500,
+        fontWeight: 700, // Bold aziendale per bottoni
         letterSpacing: 0,
+        fontFamily: DmSansBoldFont.fontFamily, // Font aziendale
       },
       subtitle1: {
         fontSize: defaultTheme.typography.pxToRem(18),
         lineHeight: 24 / 18,
         letterSpacing: 0,
-        fontWeight: 500,
+        fontWeight: 600, // Semi-bold per sottotitoli
+        fontFamily: DmSansBoldFont.fontFamily, // Font aziendale
       },
       body1: {
         fontSize: defaultTheme.typography.pxToRem(16),
         lineHeight: 24 / 16,
         letterSpacing: 0,
+        fontWeight: 400, // Regular aziendale
+        fontFamily: DmSansFont.fontFamily, // Font aziendale
       },
       body2: {
         fontSize: defaultTheme.typography.pxToRem(14),
         lineHeight: 21 / 14,
         letterSpacing: 0,
+        fontWeight: 400, // Regular aziendale
+        fontFamily: DmSansFont.fontFamily, // Font aziendale
       },
       caption: {
         display: 'inline-block',
         fontSize: defaultTheme.typography.pxToRem(12),
         lineHeight: 18 / 12,
         letterSpacing: 0,
-        fontWeight: 500,
+        fontWeight: 400, // Regular per caption
+        fontFamily: DmSansFont.fontFamily, // Font aziendale
       },
       fontWeightLight: 300,
-      fontWeightRegular: 400,
+      fontWeightRegular: 400, // Regular aziendale
       fontWeightMedium: 500,
-      fontWeightBold: 700,
+      fontWeightBold: 700, // Bold aziendale
       fontWeightExtraBold: 800,
     },
     mixins: {
@@ -242,7 +274,8 @@ const createAppTheme = (appTheme, mode = SCHEMES.DARK) => {
     components: {
       MuiCssBaseline: {
         styleOverrides: {
-          '@font-face': UbuntuFont,
+          // '@font-face': UbuntuFont,
+          '@font-face': [DmSansFont, DmSansBoldFont],
           '*::-webkit-scrollbar': {
             width: 14,
           },
@@ -367,8 +400,8 @@ const createAppTheme = (appTheme, mode = SCHEMES.DARK) => {
               borderColor: `${currentPalette.primary.light} !important`,
               color: isDarkMode ? white : currentPalette.primary.light,
               backgroundColor: isDarkMode
-                ? alpha(sunstoneColors.red[700], 0.2) // Sostituito blue con red
-                : sunstoneColors.red[100], // Sostituito blue con red
+                ? alpha(sunstoneColors.orange[700], 0.2) // Sostituito red con orange aziendale
+                : sunstoneColors.orange[100], // Sostituito red con orange aziendale
             },
           },
         },

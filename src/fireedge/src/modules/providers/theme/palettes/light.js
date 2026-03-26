@@ -14,7 +14,8 @@
  * limitations under the License.                                            *
  * ------------------------------------------------------------------------- */
 import { colors as sunstoneColors } from '@modules/providers/theme/colors'
-import { alpha, colors as materialColors } from '@mui/material'
+import { alpha, colors, colors as materialColors } from '@mui/material'
+import { darkPalette as currentPalette } from './dark'
 
 // Fallback colors per garantire compatibilità
 const primaryColor = sunstoneColors.orange?.[600] || '#ef4b34'
@@ -350,21 +351,21 @@ export const lightPalette = {
   // Breadcrumb colors
   breadCrumb: {
     title: {
-      color: sunstoneColors.grey[700],
+      color: sunstoneColors.grey?.[100] || '#f5f5f5',
     },
     navigate: {
       color: primaryColor,
     },
     navigateDeactive: {
-      color: sunstoneColors.grey[500],
+      color: sunstoneColors.grey[400],
       hover: {
-        color: sunstoneColors.blue[500],
+        color: sunstoneColors.blue?.[500] || primaryColor,
       },
     },
   },
 
   accentColor: {
-    main: sunstoneColors.pink[600], // Pink gradient aziendale
+    main: sunstoneColors.pink?.[600] || '#9b1f5e', // Pink gradient aziendale
   },
   common: {
     common: {
@@ -526,27 +527,28 @@ export const lightPalette = {
   // Cluster
   cluster: {
     createCluster: {
-      title: sunstoneColors.darkBlue[200],
-      subtitle: sunstoneColors.darkGrey[200],
+      title: sunstoneColors.darkBlue?.[200] || primaryColor,
+      subtitle:
+        sunstoneColors.darkGrey?.[200] ||
+        sunstoneColors.darkGrey?.[400] ||
+        '#383945',
       cardBorder: sunstoneColors.grey[400],
       cardSelected: primaryColor,
       icon: '#58D2FF',
-      link: sunstoneColors.blue[400],
+      link: sunstoneColors.blue?.[400] || primaryColor,
     },
   },
 
   // Progress bar
   progressBar: {
     completed: {
-      color: primaryColor,
-      auxColor: sunstoneColors.blue[400],
+      color: '#58D2FF',
+      auxColor: '#58FFFF',
     },
     pending: {
-      color: '#E0E4E7',
+      color: '#34384C',
     },
   },
-
-  sunstoneColors: sunstoneColors,
 
   error: {
     100: '#e98e7f',
@@ -577,10 +579,10 @@ export const lightPalette = {
     contrastText: '#000000',
   },
   info: {
-    light: sunstoneColors.purple[300],
-    main: sunstoneColors.purple[600], // Purple gradient aziendale
-    dark: sunstoneColors.purple[700],
-    contrastText: '#FFFFFF',
+    light: sunstoneColors.purple?.[300] || '#b9b7e1', // Purple gradient aziendale
+    main: sunstoneColors.purple?.[600] || '#49479c', // Purple gradient aziendale
+    dark: sunstoneColors.purple?.[700] || '#3d3b83',
+    contrastText: currentPalette.primary.contrastText,
   },
   success: {
     100: '#bce1bd',
@@ -590,11 +592,10 @@ export const lightPalette = {
     500: '#62b966',
     600: '#4caf50',
     700: '#419b46',
-    800: '#388e3c',
-    light: '#3adb76',
-    main: '#4caf50',
-    dark: '#388e3c',
-    contrastText: '#000000',
+    light: '#b9b7e1',
+    main: sunstoneColors.purple?.[600] || '#49479c', // Purple gradient aziendale
+    dark: sunstoneColors.purple?.[700] || '#3d3b83',
+    contrastText: '#FFFFFF',
   },
   debug: {
     light: materialColors.grey[300],
@@ -602,4 +603,22 @@ export const lightPalette = {
     dark: materialColors.grey[700],
     contrastText: '#FFFFFF',
   },
+  accent: {
+    light: sunstoneColors.pink?.[300] || '#dea2c9',
+    main: sunstoneColors.pink?.[600] || '#9b1f5e', // Pink gradient aziendale
+    dark: sunstoneColors.pink?.[700] || '#82184e',
+    contrastText: colors.white,
+  },
 }
+
+const getColorSwitch = (currentPalette, isDarkMode) => ({
+  background: {
+    switchTable: {
+      main: {
+        backgroundColor: isDarkMode
+          ? alpha(sunstoneColors.orange?.[700] || '#d33f2a', 0.2) // Sostituito red con orange aziendale
+          : sunstoneColors.orange?.[100] || '#fde0dc', // Sostituito red con orange aziendale
+      },
+    },
+  },
+})

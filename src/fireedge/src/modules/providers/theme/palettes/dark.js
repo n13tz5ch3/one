@@ -311,7 +311,8 @@ export const darkPalette = {
   // Sidebar menu colors
   sidebar: {
     backgroundColorSelectedLink: sunstoneColors.darkGrey?.[200] || '#64656e',
-    backgroundColorSelectedCollapse: sunstoneColors.darkGrey?.[200] || '#64656e',
+    backgroundColorSelectedCollapse:
+      sunstoneColors.darkGrey?.[200] || '#64656e',
     backgroundColorHover: sunstoneColors.darkGrey?.[300] || '#4e505a',
     colorTextParent: sunstoneColors.grey?.[200] || '#ededed',
     colorTextChildSelected: primaryColor,
@@ -377,7 +378,9 @@ export const darkPalette = {
 
   // Topbar colors con gradient aziendale
   topbar: {
-    backgroundColor: `linear-gradient(135deg, ${sunstoneColors.purple?.[600] || '#49479c'} 0%, ${sunstoneColors.pink?.[600] || '#9b1f5e'} 100%)`,
+    backgroundColor: `linear-gradient(135deg, ${
+      sunstoneColors.purple?.[600] || '#49479c'
+    } 0%, ${sunstoneColors.pink?.[600] || '#9b1f5e'} 100%)`,
     color: sunstoneColors.white || '#ffffff',
     borderBottomColor: sunstoneColors.darkGrey?.[100] || '#7a7c83',
   },

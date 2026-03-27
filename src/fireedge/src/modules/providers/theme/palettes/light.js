@@ -351,7 +351,7 @@ export const lightPalette = {
   // Breadcrumb colors
   breadCrumb: {
     title: {
-      color: sunstoneColors.grey?.[100] || '#f5f5f5',
+      color: sunstoneColors.grey?.[700] || '#353735',
     },
     navigate: {
       color: primaryColor,

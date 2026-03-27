@@ -383,6 +383,7 @@ export const lightPalette = {
     backgroundColor: `linear-gradient(135deg, ${sunstoneColors.purple[600]} 0%, ${sunstoneColors.pink[600]} 100%)`,
     color: sunstoneColors.white,
     borderBottomColor: sunstoneColors.grey[400],
+    titleColor: sunstoneColors.purple[600], // Brand blue-purple, visibile su sfondo arancione
   },
 
   // Footer colors

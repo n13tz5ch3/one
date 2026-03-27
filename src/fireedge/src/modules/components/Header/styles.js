@@ -45,7 +45,7 @@ export const styles = ({ palette }) => ({
   title: css({
     display: 'flex',
     alignItems: 'flex-end',
-    color: palette?.primary?.main,
+    color: palette?.topbar?.titleColor,
     fontSize: '1.75rem',
     fontStyle: 'normal',
     fontWeight: '700',

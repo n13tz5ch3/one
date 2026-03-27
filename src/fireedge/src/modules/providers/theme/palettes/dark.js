@@ -383,6 +383,7 @@ export const darkPalette = {
     } 0%, ${sunstoneColors.pink?.[600] || '#9b1f5e'} 100%)`,
     color: sunstoneColors.white || '#ffffff',
     borderBottomColor: sunstoneColors.darkGrey?.[100] || '#7a7c83',
+    titleColor: sunstoneColors.orange?.[600] || '#ef4b34', // Arancione aziendale, visibile su sfondo scuro
   },
 
   // Footer colors
